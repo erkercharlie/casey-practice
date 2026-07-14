@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casey – BCG Case Interview Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<!-- LOADING -->
+<div class="loading-overlay" id="loading">
+  <div class="spinner"></div>
+  <div class="loading-msg" id="loading-msg">Loading…</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- INTRO SCREEN                                   -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="screen" id="intro-screen">
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-badge">BCG</div>
+      <div>
+        <div class="logo-name">Casey</div>
+        <div class="logo-sub">Digital Case Interview</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-body">
+    <div class="intro-card">
+      <div class="intro-icon">📋</div>
+      <h1>Practice Case Interview</h1>
+      <p>
+        You'll receive a randomized BCG-style case covering profitability, market entry, cost reduction, growth strategy, or market sizing.
+        Answer each question as you would in the real Casey assessment — you cannot go back.
+      </p>
+
+      <div class="format-grid">
+        <div class="format-item">
+          <div class="format-item-label">Questions</div>
+          <div class="format-item-value">6 per case</div>
+        </div>
+        <div class="format-item">
+          <div class="format-item-label">Format</div>
+          <div class="format-item-value">MCQ + Short Answer</div>
+        </div>
+        <div class="format-item">
+          <div class="format-item-label">Duration</div>
+          <div class="format-item-value">~25–30 min</div>
+        </div>
+        <div class="format-item">
+          <div class="format-item-label">Grading</div>
+          <div class="format-item-value">AI-scored debrief</div>
+        </div>
+      </div>
+
+      <button class="start-btn" onclick="startCase()">Begin Case →</button>
+      <p class="disclaimer">Cases are randomized each session. Practice as many times as needed.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- CASE SCREEN                                    -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="screen" id="case-screen">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-badge">BCG</div>
+      <div>
+        <div class="logo-name">Casey</div>
+        <div class="logo-sub" id="case-client">Case Interview</div>
+      </div>
+    </div>
+    <div class="case-topbar-right">
+      <span class="progress-label" id="progress-label">Question 1 of 6</span>
+      <div class="timer-chip" id="timer-chip">
+        <div class="dot"></div>
+        <span class="time-text">0:00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress strip -->
+  <div class="progress-strip">
+    <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+  </div>
+
+  <!-- Situation banner -->
+  <div class="situation-banner">
+    <div class="situation-label">Client Situation</div>
+    <div class="situation-text" id="situation-text"></div>
+  </div>
+
+  <!-- Main -->
+  <div class="case-body">
+
+    <!-- Question panel -->
+    <div class="question-panel">
+      <div class="question-card">
+
+        <div class="q-header">
+          <span class="q-number" id="q-number">Question 1 of 6</span>
+          <span class="q-type-badge mcq" id="q-type-badge">Multiple Choice</span>
+        </div>
+
+        <div class="q-prompt" id="q-prompt"></div>
+
+        <!-- MCQ -->
+        <div id="mcq-area" style="display:none;">
+          <div class="options-list" id="options-list"></div>
+        </div>
+
+        <!-- Short answer -->
+        <div id="short-area" class="short-area" style="display:none;">
+          <textarea
+            id="short-textarea"
+            class="short-textarea"
+            placeholder="Type your answer here…"
+          ></textarea>
+          <div class="char-counter" id="char-counter">0 / 500</div>
+        </div>
+
+        <!-- Feedback (revealed after submit) -->
+        <div class="feedback-reveal" id="feedback-reveal">
+          <div class="feedback-result">
+            <span class="result-icon" id="result-icon">✓</span>
+            <span class="result-label" id="result-label">Correct</span>
+            <span class="result-score" id="result-score">1/1</span>
+          </div>
+          <div class="feedback-text" id="feedback-text"></div>
+        </div>
+
+        <!-- Action button -->
+        <div class="action-row">
+          <button class="submit-btn" id="submit-btn" disabled onclick="submitAnswer()">Submit Answer</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Exhibit panel -->
+    <div class="exhibit-panel hidden" id="exhibit-panel">
+      <div class="exhibit-header">
+        <div class="exhibit-title" id="exhibit-title">Exhibit</div>
+      </div>
+      <div class="exhibit-body">
+        <div class="exhibit-table" id="exhibit-table"></div>
+      </div>
+    </div>
+
+  </div><!-- end case-body -->
+</div><!-- end case-screen -->
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- RESULTS SCREEN                                 -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="screen" id="results-screen">
+
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-badge">BCG</div>
+      <div>
+        <div class="logo-name">Casey</div>
+        <div class="logo-sub" id="results-case-title">Case Debrief</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="results-body">
+    <div class="results-inner">
+
+      <!-- Score hero -->
+      <div class="score-hero">
+        <div class="score-ring" id="score-ring">—</div>
+        <div class="score-grade" id="score-grade">—</div>
+        <div class="score-verdict" id="score-verdict"></div>
+        <div class="score-meta">
+          <span id="meta-elapsed"></span>
+          <span id="meta-mcq"></span>
+          <span id="meta-sa"></span>
+        </div>
+      </div>
+
+      <!-- Q-by-Q breakdown -->
+      <div class="result-card">
+        <div class="result-card-title">Question-by-Question Breakdown</div>
+        <div class="qa-list" id="qa-list"></div>
+      </div>
+
+      <!-- Strengths -->
+      <div class="result-card">
+        <div class="result-card-title">Strengths</div>
+        <div class="tag-list" id="strengths-list"></div>
+      </div>
+
+      <!-- Improvements -->
+      <div class="result-card">
+        <div class="result-card-title">Areas to Improve</div>
+        <div class="tag-list" id="improvements-list"></div>
+      </div>
+
+      <!-- Readiness -->
+      <div class="result-card">
+        <div class="result-card-title">BCG Readiness</div>
+        <div class="readiness-box" id="readiness-text"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="results-actions">
+        <button class="btn-primary" onclick="startCase()">Practice Another Case →</button>
+        <button class="btn-secondary" onclick="show('intro-screen')">Back to Start</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<script src="/static/app.js"></script>
+</body>
+</html>
